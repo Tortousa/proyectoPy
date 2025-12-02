@@ -1,32 +1,59 @@
-# Excepciones requeridas
+# ===== COLORES =====
+RESET = "\033[0m"
+ROJO = "\033[91m"
+VERDE = "\033[92m"
+AMARILLO = "\033[93m"
+AZUL = "\033[94m"
+MAGENTA = "\033[95m"
+CIAN = "\033[96m"
+BLANCO = "\033[97m"
+NEGRITA = "\033[1m"
+
+# ===== BANNER =====
+def mostrar_banner():
+    print(MAGENTA + NEGRITA + """
+██╗   ██╗██╗   ██╗██╗██╗     ██╗ ██████╗ ███████╗███████╗
+██║   ██║██║   ██║██║██║     ██║██╔════╝ ██╔════╝██╔════╝
+██║   ██║██║   ██║██║██║     ██║██║  ███╗█████╗  ███████╗
+╚██╗ ██╔╝██║   ██║██║██║     ██║██║   ██║██╔══╝  ╚════██║
+ ╚████╔╝ ╚██████╔╝██║███████╗██║╚██████╔╝███████╗███████║
+  ╚═══╝   ╚═════╝ ╚═╝╚══════╝╚═╝ ╚═════╝ ╚══════╝╚══════╝
+
+           """ + RESET)
+    print(CIAN + "        ¡Bienvenido a QUIÉN QUIERE SER MILLONARIO!" + RESET)
+    print(AZUL + "────────────────────────────────────────────────────────\n" + RESET)
+
+# ===== EXCEPCIONES =====
 class OpcionMenuInvalida(Exception):
     pass
 
 class RespuestaInvalida(Exception):
     pass
 
-
+# ===== MENÚ =====
 def mostrar_menu():
-    print("1. Jugar")
-    print("2. Instrucciones")
-    print("3. Salir")
-
+    print(AMARILLO + NEGRITA + "\n=== MENÚ PRINCIPAL ===" + RESET)
+    print("1. " + VERDE + "Jugar" + RESET)
+    print("2. " + AZUL + "Instrucciones" + RESET)
+    print("3. " + ROJO + "Salir\n" + RESET)
 
 def leer_opcion_menu():
     opcion = input("Elige una opción (1-3): ")
     if opcion not in ("1", "2", "3"):
-        raise OpcionMenuInvalida("Opción fuera de rango.")
+        raise OpcionMenuInvalida()
     return int(opcion)
 
-
+# ===== INSTRUCCIONES =====
 def mostrar_instrucciones():
-    print("Hay 15 preguntas.")
-    print("1-5: Fácil, 6-10: Media, 11-15: Difícil.")
-    print("Responde A/B/C/D o P para plantarte.")
-    print("Niveles seguros: 5 y 10.")
-    print("Si fallas, caes al último nivel seguro.")
+    print(AZUL + NEGRITA + "\n=== INSTRUCCIONES ===" + RESET)
+    print(AMARILLO + "• 15 preguntas totales" + RESET)
+    print("• Preguntas fáciles: 1-5")
+    print("• Preguntas medias: 6-10")
+    print("• Preguntas difíciles: 11-15")
+    print(MAGENTA + "• Responde con A/B/C/D o 'P' para plantarte")
+    print("• Niveles seguros: 5 y 10\n" + RESET)
 
-
+# ===== PREGUNTAS =====
 def crear_preguntas():
     preguntas_facil = [
         {
@@ -179,7 +206,7 @@ def crear_preguntas():
 
     return preguntas_facil, preguntas_media, preguntas_dificil
 
-
+# ===== SELECCIÓN DE PREGUNTA =====
 def obtener_pregunta_por_numero(num, faciles, medias, dificiles):
     if 1 <= num <= 5:
         return faciles.pop(0)
@@ -188,23 +215,26 @@ def obtener_pregunta_por_numero(num, faciles, medias, dificiles):
     else:
         return dificiles.pop(0)
 
-
+# ===== MOSTRAR PREGUNTA =====
 def mostrar_pregunta(num, premio_actual, premio_en_juego, pregunta):
-    print(f"Pregunta {num}")
-    print(f"Premio actual: {premio_actual}")
-    print(f"Premio en juego: {premio_en_juego}")
-    print(pregunta["enunciado"])
+    print(AZUL + f"\n────────── PREGUNTA {num} ──────────" + RESET)
+    print(VERDE + f"Premio actual: {premio_actual}" + RESET)
+    print(AMARILLO + f"Premio si aciertas: {premio_en_juego}\n" + RESET)
+
+    print(MAGENTA + NEGRITA + pregunta["enunciado"] + RESET)
+    print()
+
     for letra, texto in pregunta["opciones"].items():
-        print(letra, "-", texto)
+        print(CIAN + letra + RESET, "-", BLANCO + texto + RESET)
 
-
+# ===== LEER RESPUESTA =====
 def leer_respuesta():
-    r = input("Tu respuesta (A/B/C/D o P): ").upper()
+    r = input("\nTu respuesta (A/B/C/D o P): ").upper()
     if r not in ("A", "B", "C", "D", "P"):
-        raise RespuestaInvalida("Entrada no válida")
+        raise RespuestaInvalida()
     return r
 
-
+# ===== JUGAR =====
 def jugar_partida():
     faciles, medias, dificiles = crear_preguntas()
 
@@ -222,35 +252,40 @@ def jugar_partida():
         premio_en_juego = premios[numero]
         mostrar_pregunta(numero, premio_actual, premio_en_juego, pregunta)
 
-        try:
-            resp = leer_respuesta()
-        except RespuestaInvalida:
-            print("Respuesta inválida. Intenta de nuevo.")
-            continue
+        while True:
+            try:
+                resp = leer_respuesta()
+                break
+            except RespuestaInvalida:
+                print(ROJO + "Respuesta inválida. Intenta de nuevo." + RESET)
 
         if resp == "P":
-            print("Te plantas con:", premio_actual)
+            print(AMARILLO + f"\nTe plantas con {premio_actual}€." + RESET)
             return
 
         if resp == pregunta["correcta"]:
+            print(VERDE + NEGRITA + "¡Correcto!" + RESET)
             premio_actual = premio_en_juego
             if numero in (5, 10):
                 nivel_seguro = premio_actual
-            print("¡Correcto!")
+                print(CIAN + "¡Nivel seguro alcanzado!" + RESET)
         else:
-            print("Fallaste. Te quedas con:", nivel_seguro)
+            print(ROJO + NEGRITA + "¡Fallaste!" + RESET)
+            print(AMARILLO + f"Te quedas con {nivel_seguro}€." + RESET)
             return
 
-    print("¡HAS GANADO EL MILLÓN!")
+    print(VERDE + NEGRITA + "\n¡¡HAS GANADO EL MILLÓN!!" + RESET)
 
 
+# ===== MAIN =====
 def main():
+    mostrar_banner()
     while True:
         mostrar_menu()
         try:
             opcion = leer_opcion_menu()
         except OpcionMenuInvalida:
-            print("Opción incorrecta. Elige 1, 2 o 3.")
+            print(ROJO + "Opción incorrecta. Debe ser 1, 2 o 3." + RESET)
             continue
 
         if opcion == 1:
@@ -258,8 +293,7 @@ def main():
         elif opcion == 2:
             mostrar_instrucciones()
         else:
-            print("Saliendo del juego...")
+            print(ROJO + "Saliendo del juego..." + RESET)
             break
-
 
 main()
