@@ -6,7 +6,6 @@ class RespuestaInvalida(Exception):
     pass
 
 
-# Funciones obligatorias según el enunciado
 def mostrar_menu():
     print("1. Jugar")
     print("2. Instrucciones")
@@ -29,17 +28,154 @@ def mostrar_instrucciones():
 
 
 def crear_preguntas():
-    preguntas_facil = []
-    preguntas_media = []
-    preguntas_dificil = []
-
-    # Aquí irán tus 15 preguntas inventadas
-    # Cada pregunta es un diccionario como:
-    # {
-    #   "enunciado": "...",
-    #   "opciones": { "A":"...", "B":"...", "C":"...", "D":"..." },
-    #   "correcta": "A"
-    # }
+    preguntas_facil = [
+        {
+            "enunciado": "¿Si en una carrera, adelantas al 2do, en que lugar quedarias?",
+            "opciones": {
+                "A": "1ero",
+                "B": "2do",
+                "C": "3ero",
+                "D": "Ganador"
+            },
+            "correcta": "B"
+        },
+        {
+            "enunciado": "¿Cual es el principal motivo por el cual la gente se divorcia?",
+            "opciones": {
+                "A": "Infidelidad",
+                "B": "El matrimonio",
+                "C": "Infertilidad",
+                "D": "Trabajo"
+            },
+            "correcta": "B"
+        },
+        {
+            "enunciado": "¿Cuál es el animal terrestre más rápido?",
+            "opciones": {
+                "A": "Guepardo",
+                "B": "León",
+                "C": "Pantera",
+                "D": "Lince"
+            },
+            "correcta": "A"
+        },
+        {
+            "enunciado": "¿Qué instrumento tiene teclas blancas y negras?",
+            "opciones": {
+                "A": "Guitarra",
+                "B": "Piano",
+                "C": "Violín",
+                "D": "Saxofón"
+            },
+            "correcta": "B"
+        },
+        {
+            "enunciado": "¿Cuál es el color resultado de mezclar azul y amarillo?",
+            "opciones": {
+                "A": "Verde",
+                "B": "Naranja",
+                "C": "Marrón",
+                "D": "Morado"
+            },
+            "correcta": "A"
+        }
+    ]
+    
+    preguntas_media = [
+        {
+            "enunciado": "¿Cuál es la capital de Australia?",
+            "opciones": {
+                "A": "Sídney",
+                "B": "Camberra",
+                "C": "Melbourne",
+                "D": "Perth"
+            },
+            "correcta": "B"
+        },
+        {
+            "enunciado": "¿En qué año empezó la Segunda Guerra Mundial?",
+            "opciones": {
+                "A": "1939",
+                "B": "1914",
+                "C": "1945",
+                "D": "1925"
+            },
+            "correcta": "A"
+        },
+        {
+            "enunciado": "¿Qué gas constituye la mayor parte del aire?",
+            "opciones": {
+                "A": "Oxígeno",
+                "B": "Nitrógeno",
+                "C": "Hidrógeno",
+                "D": "Dióxido de carbono"
+            },
+            "correcta": "B"
+        },
+        {
+            "enunciado": "¿Cuál es el metal más ligero?",
+            "opciones": {
+                "A": "Litio",
+                "B": "Aluminio",
+                "C": "Magnesio",
+                "D": "Cobre"
+            },
+            "correcta": "A"
+        }
+    ]
+    
+    preguntas_dificil = [
+        {
+            "enunciado": "¿Cuál es el único número real que es igual a su propio cubo?",
+            "opciones": {
+                "A": "0",
+                "B": "1",
+                "C": "-1",
+                "D": "√2"
+            },
+            "correcta": "A"
+        },
+        {
+            "enunciado": "¿Quién fue el primer científico en demostrar que la luz tiene naturaleza ondulatoria?",
+            "opciones": {
+                "A": "Newton",
+                "B": "Young",
+                "C": "Huygens",
+                "D": "Fresnel"
+            },
+            "correcta": "B"
+        },
+        {
+            "enunciado": "¿Qué filósofo escribió 'El ser y la nada'?",
+            "opciones": {
+                "A": "Heidegger",
+                "B": "Sartre",
+                "C": "Nietzsche",
+                "D": "Kant"
+            },
+            "correcta": "B"
+        },
+        {
+            "enunciado": "¿Cuál es el país con mayor número de volcanes activos en el mundo?",
+            "opciones": {
+                "A": "Indonesia",
+                "B": "Japón",
+                "C": "Chile",
+                "D": "Islandia"
+            },
+            "correcta": "A"
+        },
+        {
+            "enunciado": "¿Qué elemento químico tiene la mayor electronegatividad según la escala de Pauling?",
+            "opciones": {
+                "A": "Cloro",
+                "B": "Oxígeno",
+                "C": "Flúor",
+                "D": "Nitrógeno"
+            },
+            "correcta": "C"
+        }
+    ]
 
     return preguntas_facil, preguntas_media, preguntas_dificil
 
