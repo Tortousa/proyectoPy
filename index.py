@@ -11,8 +11,8 @@ CIAN = "\033[96m"
 BLANCO = "\033[97m"
 NEGRITA = "\033[1m"
 
-# ===== BANNER =====
-def mostrar_banner():
+# ===== BANNERS =====
+def mostrar_banner_inicial():
     print(MAGENTA + NEGRITA + """
 ██╗   ██╗██╗   ██╗██╗██╗     ██╗ ██████╗ ███████╗███████╗
 ██║   ██║██║   ██║██║██║     ██║██╔════╝ ██╔════╝██╔════╝
@@ -22,8 +22,33 @@ def mostrar_banner():
   ╚═══╝   ╚═════╝ ╚═╝╚══════╝╚═╝ ╚═════╝ ╚══════╝╚══════╝
 
            """ + RESET)
-    print(CIAN + "        ¡Bienvenido a QUIÉN QUIERE SER MILLONARIO!" + RESET)
+    print(CIAN + "       ¡Bienvenido a QUIÉN QUIERE SER MILLONARIO!" + RESET)
     print(AZUL + "────────────────────────────────────────────────────────\n" + RESET)
+
+def mostrar_banner_game_over():
+    print(ROJO + NEGRITA + """
+    
+     ██████╗  █████╗  ███╗   ███╗ ███████╗      ██████╗ ██╗   ██╗███████╗██████╗ 
+    ██╔════╝ ██╔══██╗ ████╗ ████║ ██╔════╝     ██╔═══██╗██║   ██║██╔════╝██╔══██╗
+    ██║  ███╗███████║ ██╔████╔██║ █████╗       ██║   ██║██║   ██║█████╗  ██████╔╝
+    ██║   ██║██╔══██║ ██║╚██╔╝██║ ██╔══╝       ██║   ██║╚██╗ ██╔╝██╔══╝  ██╔══██╗
+    ╚██████╔╝██║  ██║ ██║ ╚═╝ ██║ ███████╗     ╚██████╔╝ ╚████╔╝ ███████╗██║  ██║
+     ╚═════╝ ╚═╝  ╚═╝ ╚═╝     ╚═╝ ╚══════╝      ╚═════╝   ╚═══╝  ╚══════╝╚═╝  ╚═╝
+    
+    """ + RESET)
+
+def mostrar_banner_win():
+    print(VERDE + NEGRITA + """
+    
+    ██╗    ██╗██╗███╗   ██╗
+    ██║    ██║██║████╗  ██║
+    ██║ █╗ ██║██║██╔██╗ ██║
+    ██║███╗██║██║██║╚██╗██║
+    ╚███╔███╔╝██║██║ ╚████║
+     ╚══╝╚══╝ ╚═╝╚═╝  ╚═══╝
+    
+    """ + RESET)
+    print(CIAN + NEGRITA + "¡VICTORIA! HAS GANADO UN MILLÓN DE EUROS." + RESET)
 
 # ===== EXCEPCIONES =====
 class OpcionMenuInvalida(Exception):
@@ -58,10 +83,6 @@ def mostrar_instrucciones():
 
 # ===== CONFIRMAR PLANTARSE =====
 def confirmar_plantarse(premio_actual):
-    """
-    Muestra el menú para plantarse o continuar.
-    Devuelve True si el usuario se planta, False si continúa.
-    """
     print(AMARILLO + "\n--- DECISIÓN IMPORTANTE ---" + RESET)
     print(VERDE + f"Dinero asegurado (al acertar la anterior): {premio_actual}€" + RESET)
     
@@ -105,12 +126,12 @@ def crear_preguntas():
             "correcta": "C"
         },
         {
-            "enunciado": "¿Cual es el principal motivo por el cual la gente se divorcia?",
+            "enunciado": "¿Cual es la principal causa de divorcio en el mundo?",
             "opciones": {
                 "A": "Infidelidad",
-                "B": "El matrimonio",
+                "B": "Falta de compromiso",
                 "C": "Infertilidad",
-                "D": "Trabajo"
+                "D": "Problemas económicos"
             },
             "correcta": "B"
         },
@@ -363,17 +384,17 @@ def jugar_partida():
                 nivel_seguro = premio_actual
                 print(CIAN + "¡Nivel seguro alcanzado!" + RESET)
         else:
-            print(ROJO + NEGRITA + "¡Fallaste!" + RESET)
+            mostrar_banner_game_over()
             print(AMARILLO + f"La respuesta correcta era {pregunta['correcta']}." + RESET)
             print(AMARILLO + f"Te quedas con el premio seguro de {nivel_seguro}€." + RESET)
             return
 
-    print(VERDE + NEGRITA + "\n¡¡HAS GANADO EL MILLÓN!!" + RESET)
+    mostrar_banner_win()
 
 
 # ===== MAIN =====
 def main():
-    mostrar_banner()
+    mostrar_banner_inicial()
     while True:
         mostrar_menu()
         try:
